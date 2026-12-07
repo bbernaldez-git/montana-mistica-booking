@@ -114,6 +114,12 @@
           <label class="block text-xs font-semibold text-slate-600 mb-1">Package / Promo Rate</label>
           <select id="bookingType" name="bookingType" required
             class="w-full min-w-0 rounded-lg border-slate-300 border px-3 py-2.5 text-base sm:text-sm font-medium text-slate-800 bg-white focus:ring-2 focus:ring-emerald-700 focus:outline-none">
+            <optgroup label="Individual Stays &amp; Swim Slots">
+              <option value="overnight_ac" data-price="3500" selected>Overnight Air-Con Room — ₱3,500 / night</option>
+              <option value="overnight_fan" data-price="2000">Overnight Fan Cottage — ₱2,000 / night</option>
+              <option value="day_swim">Day Swim (9 AM – 5 PM) — ₱200 Adult / ₱150 Kid</option>
+              <option value="night_swim">Night Swim (6 PM – 12 AM) — ₱200 Adult / ₱150 Kid</option>
+            </optgroup>
             <optgroup label="Exclusive Promo Packages (Rooms Included)">
               <option value="promo_20" data-pax="20" data-price="12000">20 pax — ₱12,000 (Exclusive + Rooms)</option>
               <option value="promo_25" data-pax="25" data-price="13500">25 pax — ₱13,500 (Exclusive + Rooms)</option>
@@ -129,12 +135,6 @@
               <option value="promo_75" data-pax="75" data-price="29500">75 pax — ₱29,500 (Exclusive + Rooms)</option>
               <option value="promo_80" data-pax="80" data-price="31000">80 pax — ₱31,000 (Exclusive + Rooms)</option>
               <option value="promo_85" data-pax="85" data-price="32500">85 pax — ₱32,500 (Exclusive + Rooms)</option>
-            </optgroup>
-            <optgroup label="Individual Stays & Swim Slots">
-              <option value="overnight_ac" data-price="3500">Overnight Air-Con Room — ₱3,500 / night</option>
-              <option value="overnight_fan" data-price="2000">Overnight Fan Cottage — ₱2,000 / night</option>
-              <option value="day_swim">Day Swim (9 AM – 5 PM) — ₱200 Adult / ₱150 Kid</option>
-              <option value="night_swim">Night Swim (6 PM – 12 AM) — ₱200 Adult / ₱150 Kid</option>
             </optgroup>
           </select>
         </div>
@@ -155,7 +155,7 @@
         <div class="grid grid-cols-2 gap-3">
           <div class="min-w-0">
             <label class="block text-xs font-semibold text-slate-600 mb-1">Adults</label>
-            <input type="number" id="adults" name="adults" min="1" max="85" value="20" required
+            <input type="number" id="adults" name="adults" min="1" max="85" value="2" required
               class="w-full min-w-0 rounded-lg border-slate-300 border px-3 py-2.5 text-base sm:text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
           </div>
           <div class="min-w-0">
@@ -193,8 +193,8 @@
 
         <div class="bg-[#e3ede8] border border-[#c7dbd1] rounded-lg px-3.5 py-2.5 flex items-center justify-between">
           <div>
-            <span class="text-xs sm:text-sm font-bold text-slate-800">Estimated Total: <span id="totalDisplay" class="font-extrabold tabular-nums">₱12,000</span></span>
-            <p id="rateBreakdown" class="text-[11px] text-emerald-900/80">1 night × ₱12,000 (Rooms + Inclusions included)</p>
+            <span class="text-xs sm:text-sm font-bold text-slate-800">Estimated Total: <span id="totalDisplay" class="font-extrabold tabular-nums">₱3,500</span></span>
+            <p id="rateBreakdown" class="text-[11px] text-emerald-900/80">1 night(s) × ₱3,500 (No entrance fee)</p>
           </div>
         </div>
 
@@ -396,7 +396,6 @@
       el.addEventListener('input', updateEstimate);
       el.addEventListener('change', updateEstimate);
     });
-    syncPaxOnPromoChange();
     updateEstimate();
 
     document.getElementById('bookingForm').addEventListener('submit', async (e) => {
