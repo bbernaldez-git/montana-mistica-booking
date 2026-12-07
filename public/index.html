@@ -1,0 +1,327 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Montaña Mistica Private Resort | Malagundi Point Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-20">
+
+  <header class="bg-emerald-900 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-7 sm:py-9">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-block bg-emerald-700 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+            Sitio Malagundi, Brgy. Balibago, Lobo, Batangas
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Montaña Mistica Private Resort</h1>
+          <p class="text-emerald-200 text-sm mt-1">Pool + Rocky Cove Beachfront • Pet-Friendly • Zero Corkage Fee</p>
+        </div>
+        <div class="text-sm bg-emerald-800/80 border border-emerald-700 rounded-lg p-3 flex sm:block items-center justify-between">
+          <div>
+            <p class="font-semibold text-emerald-100 text-xs">Direct Caretaker Hotline</p>
+            <a href="tel:09477537753" class="text-lg font-bold text-white hover:underline">0947-753-7753</a>
+          </div>
+          <a href="https://m.me/61557645450682" target="_blank" rel="noopener noreferrer"
+            class="sm:mt-2 inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 py-1.5 rounded-md transition">
+            Message Page
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="max-w-4xl mx-auto px-4 pt-6">
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Resort & Malagundi Point Preview</h2>
+      <span class="text-xs text-slate-400 sm:hidden">Swipe →</span>
+    </div>
+    <div class="flex sm:grid sm:grid-cols-4 gap-3 overflow-x-auto snap-x snap-mandatory pb-2">
+      <figure class="min-w-[220px] sm:min-w-0 snap-start relative rounded-xl overflow-hidden shadow-sm border border-slate-200 aspect-[4/3] bg-slate-200">
+        <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=600&q=80"
+          alt="Private swimming pool overlooking coastal hills" class="w-full h-full object-cover" />
+        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/75 to-transparent p-2.5 text-white text-xs font-medium">
+          Swimming Pool
+        </figcaption>
+      </figure>
+      <figure class="min-w-[220px] sm:min-w-0 snap-start relative rounded-xl overflow-hidden shadow-sm border border-slate-200 aspect-[4/3] bg-slate-200">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80"
+          alt="Malagundi Point rocky shoreline and clear cove water" class="w-full h-full object-cover" />
+        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/75 to-transparent p-2.5 text-white text-xs font-medium">
+          Malagundi Rocky Cove
+        </figcaption>
+      </figure>
+      <figure class="min-w-[220px] sm:min-w-0 snap-start relative rounded-xl overflow-hidden shadow-sm border border-slate-200 aspect-[4/3] bg-slate-200">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80"
+          alt="Overnight air-conditioned and fan rooms" class="w-full h-full object-cover" />
+        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/75 to-transparent p-2.5 text-white text-xs font-medium">
+          Overnight Rooms
+        </figcaption>
+      </figure>
+      <figure class="min-w-[220px] sm:min-w-0 snap-start relative rounded-xl overflow-hidden shadow-sm border border-slate-200 aspect-[4/3] bg-slate-200">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80"
+          alt="Common kitchen and grilling area with zero corkage" class="w-full h-full object-cover" />
+        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/75 to-transparent p-2.5 text-white text-xs font-medium">
+          Free Kitchen & Grill
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-1">Reserve Your Stay or Swim Slot</h2>
+      <p class="text-sm text-slate-500 mb-6">Select your package below to calculate rates and generate your reservation slip.</p>
+
+      <form id="bookingForm" class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">1. Choose Package *</label>
+          <select id="bookingType" name="bookingType" required
+            class="w-full rounded-lg border-slate-300 border px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+            <option value="overnight_ac">Overnight Air-Con Room — ₱3,500 / night (No Entrance Fee)</option>
+            <option value="overnight_fan">Overnight Fan Cottage — ₱2,000 / night (No Entrance Fee)</option>
+            <option value="day_swim">Day Swim Walk-In (9:00 AM – 5:00 PM) — ₱200 Adult / ₱150 Kid</option>
+            <option value="night_swim">Night Swim Walk-In (6:00 PM – 12:00 AM) — ₱200 Adult / ₱150 Kid</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">2. Check-In / Visit Date *</label>
+            <input type="date" id="checkInDate" name="checkInDate" required
+              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div id="nightsWrapper">
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Number of Nights *</label>
+            <input type="number" id="nights" name="nights" min="1" max="14" value="1"
+              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Adults *</label>
+            <input type="number" id="adults" name="adults" min="1" max="85" value="2" required
+              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Kids (Above 3 ft)</label>
+            <input type="number" id="kids" name="kids" min="0" max="50" value="0"
+              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+            <p class="text-xs text-slate-400 mt-1">Kids 3 ft & below are free of charge.</p>
+          </div>
+        </div>
+
+        <hr class="border-slate-200" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Juan Dela Cruz" required
+              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Mobile Number (SMS/Viber) *</label>
+            <input type="tel" id="phone" name="phone" placeholder="0917-123-4567" required
+              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">GCash Reference No. (Optional)</label>
+            <input type="text" id="gcashRef" name="gcashRef" placeholder="Enter 13-digit ref if downpayment sent"
+              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Special Requests / Pets</label>
+            <input type="text" id="notes" name="notes" placeholder="e.g., Bringing 1 small dog, extra grill"
+              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-emerald-800">Estimated Total</p>
+            <p id="rateBreakdown" class="text-xs text-emerald-700 mt-0.5">1 night(s) × ₱3,500 (Includes pool & beach access)</p>
+          </div>
+          <p id="totalDisplay" class="text-2xl font-bold text-emerald-900">₱3,500</p>
+        </div>
+
+        <button type="submit" id="submitBtn"
+          class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 px-4 rounded-lg shadow transition">
+          Generate Booking Confirmation
+        </button>
+      </form>
+
+      <div id="confirmationCard" class="hidden mt-6 bg-slate-900 text-slate-100 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-emerald-400 font-bold">Booking Slip Created</span>
+            <h3 id="confRefId" class="text-xl font-bold text-white">MM-2026-0000</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="copySlipBtn" type="button"
+              class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-2 rounded-lg">
+              Copy Slip
+            </button>
+            <a id="sendMessengerBtn" href="https://m.me/61557645450682" target="_blank" rel="noopener noreferrer"
+              class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 py-2 rounded-lg">
+              Send on Messenger
+            </a>
+          </div>
+        </div>
+        <pre id="confSummaryText" class="text-xs text-slate-300 whitespace-pre-wrap font-mono bg-slate-800 p-3 rounded-lg"></pre>
+        <p class="text-xs text-slate-400">
+          Copy your reference slip above and send it via SMS to <strong class="text-white">0947-753-7753</strong> or paste it in Messenger to lock in your slot.
+        </p>
+      </div>
+    </div>
+
+    <aside class="space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <h3 class="font-bold text-slate-900 text-base mb-3">Free Guest Inclusions</h3>
+        <ul class="text-sm text-slate-600 space-y-2">
+          <li>✅ <strong>Zero Corkage Fee</strong> (Bring food & drinks)</li>
+          <li>✅ <strong>Common Kitchen:</strong> Stove, griller, fridge & utensils</li>
+          <li>✅ <strong>Beach Gear:</strong> Free life vests & snorkeling masks</li>
+          <li>✅ <strong>Amenities:</strong> Pool, purified water, Wi-Fi & videoke</li>
+          <li>✅ <strong>Parking:</strong> Fenced parking & pet-friendly grounds</li>
+        </ul>
+      </div>
+
+      <div class="bg-amber-50 rounded-xl border border-amber-200 p-5">
+        <h3 class="font-bold text-amber-900 text-base mb-2">Important Travel Advisories</h3>
+        <ul class="text-xs text-amber-900/90 space-y-2 leading-relaxed">
+          <li><strong>Recommended Route:</strong> Take the <em>San Juan–Laiya Road</em> (approx. 30 mins past Laiya) rather than Lobo town proper to avoid steep coastal inclines.</li>
+          <li><strong>Vehicle Note:</strong> Final access road to Sitio Malagundi is narrow and partially unpaved; drive carefully if using a low-clearance sedan.</li>
+          <li><strong>Shoreline Gear:</strong> Malagundi Point features dramatic rock formations and pebbles—pack <strong>aqua shoes</strong> for swimming.</li>
+        </ul>
+      </div>
+
+      <div class="bg-blue-50 rounded-xl border border-blue-200 p-5">
+        <h3 class="font-bold text-blue-950 text-sm mb-1">Have Questions Before Booking?</h3>
+        <p class="text-xs text-blue-900/80 mb-3">Ask about room availability for big groups (up to 85 pax), holiday promos, or road conditions.</p>
+        <a href="https://m.me/61557645450682" target="_blank" rel="noopener noreferrer"
+          class="w-full inline-flex justify-center items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-2.5 px-4 rounded-lg transition">
+          Chat on Facebook Messenger
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <a href="https://m.me/61557645450682" target="_blank" rel="noopener noreferrer"
+    aria-label="Chat with Montaña Mistica on Messenger"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg transition">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+      <path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.145 10-9.259S17.523 2 12 2zm1.002 12.463l-2.548-2.719-4.972 2.719 5.469-5.806 2.61 2.719 4.91-2.719-5.469 5.806z"/>
+    </svg>
+    <span>Ask on Messenger</span>
+  </a>
+
+  <script>
+    const bookingTypeEl = document.getElementById('bookingType');
+    const nightsWrapper = document.getElementById('nightsWrapper');
+    const nightsEl = document.getElementById('nights');
+    const adultsEl = document.getElementById('adults');
+    const kidsEl = document.getElementById('kids');
+    const totalDisplay = document.getElementById('totalDisplay');
+    const rateBreakdown = document.getElementById('rateBreakdown');
+    const checkInDateEl = document.getElementById('checkInDate');
+
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    checkInDateEl.value = tomorrow.toISOString().split('T')[0];
+
+    function updateEstimate() {
+      const type = bookingTypeEl.value;
+      const nights = Math.max(1, parseInt(nightsEl.value || 1, 10));
+      const adults = Math.max(1, parseInt(adultsEl.value || 1, 10));
+      const kids = Math.max(0, parseInt(kidsEl.value || 0, 10));
+      let total = 0;
+
+      if (type === 'overnight_ac') {
+        nightsWrapper.classList.remove('opacity-40', 'pointer-events-none');
+        total = nights * 3500;
+        rateBreakdown.textContent = `${nights} night(s) × ₱3,500 (Includes pool & beach access)`;
+      } else if (type === 'overnight_fan') {
+        nightsWrapper.classList.remove('opacity-40', 'pointer-events-none');
+        total = nights * 2000;
+        rateBreakdown.textContent = `${nights} night(s) × ₱2,000 (Includes pool & beach access)`;
+      } else {
+        nightsWrapper.classList.add('opacity-40', 'pointer-events-none');
+        total = adults * 200 + kids * 150;
+        rateBreakdown.textContent = `${adults} Adult(s) × ₱200 + ${kids} Kid(s) × ₱150`;
+      }
+
+      totalDisplay.textContent = `₱${total.toLocaleString()}`;
+    }
+
+    [bookingTypeEl, nightsEl, adultsEl, kidsEl].forEach(el => {
+      el.addEventListener('input', updateEstimate);
+    });
+    updateEstimate();
+
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing Reservation...';
+
+      const payload = {
+        bookingType: bookingTypeEl.value,
+        checkInDate: checkInDateEl.value,
+        nights: nightsEl.value,
+        adults: adultsEl.value,
+        kids: kidsEl.value,
+        fullName: document.getElementById('fullName').value,
+        phone: document.getElementById('phone').value,
+        gcashRef: document.getElementById('gcashRef').value,
+        notes: document.getElementById('notes').value
+      };
+
+      try {
+        const res = await fetch('/api/book', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to create booking.');
+
+        const b = data.booking;
+        const summary = [
+          `RESORT: Montaña Mistica Private Resort (Lobo, Batangas)`,
+          `REF ID: ${b.referenceId}`,
+          `GUEST: ${b.guest.fullName} (${b.guest.phone})`,
+          `PACKAGE: ${b.schedule.packageLabel}`,
+          `DATE: ${b.schedule.checkInDate}`,
+          `HEADCOUNT: ${b.schedule.guests}`,
+          `TOTAL: ₱${b.payment.totalAmountPHP.toLocaleString()}`,
+          `GCASH REF: ${b.payment.gcashReference}`,
+          `NOTES: ${b.notes}`
+        ].join('\n');
+
+        document.getElementById('confRefId').textContent = b.referenceId;
+        document.getElementById('confSummaryText').textContent = summary;
+        document.getElementById('confirmationCard').classList.remove('hidden');
+        document.getElementById('confirmationCard').scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Generate Booking Confirmation';
+      }
+    });
+
+    document.getElementById('copySlipBtn').addEventListener('click', () => {
+      const text = document.getElementById('confSummaryText').textContent;
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById('copySlipBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => (btn.textContent = 'Copy Slip'), 2000);
+    });
+  </script>
+</body>
+</html>
