@@ -8,169 +8,167 @@
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased pb-24">
 
-  <!-- Full-Bleed Hero Banner with Emerald Gradient + Coastal Aerial Background -->
-  <header class="relative bg-emerald-950 text-white overflow-hidden">
-    <!-- Background Resort Aerial Image -->
-    <div class="absolute inset-0 bg-cover bg-right-top opacity-75"
+  <!-- Hero Banner: Centered on Mobile, Left-Aligned on Desktop -->
+  <header class="relative bg-[#083b2c] text-white overflow-hidden">
+    <!-- Coastal Cove Background Image -->
+    <div class="absolute inset-0 bg-cover bg-center sm:bg-right-top opacity-75"
       style="background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1600&q=80');">
     </div>
-    <!-- Deep Emerald Left-to-Right Gradient Overlay -->
-    <div class="absolute inset-0 bg-gradient-to-r from-[#083b2c] via-[#0b4a37]/90 to-[#0b4a37]/20"></div>
+    <!-- Responsive Gradient: Top-to-Bottom on Mobile, Left-to-Right on Desktop -->
+    <div class="absolute inset-0 bg-gradient-to-b from-[#083b2c]/55 via-[#083b2c]/85 to-[#083b2c] sm:bg-gradient-to-r sm:from-[#083b2c] sm:via-[#0b4a37]/90 sm:to-[#0b4a37]/20"></div>
 
-    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-28 sm:pt-16 sm:pb-32">
-      <div class="max-w-2xl">
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white drop-shadow-sm">
-          Montaña Mistica Private Resort
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-16 sm:pb-32 text-center sm:text-left">
+      <div class="max-w-2xl mx-auto sm:mx-0">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight drop-shadow-sm">
+          Montaña Mistica<br class="sm:hidden" /> Private Resort
         </h1>
-        <p class="text-emerald-100 text-sm sm:text-lg mt-2.5 font-medium drop-shadow-sm">
-          Sitio Malagundi, Brgy. Balibago, Lobo, Batangas • Pool + Rocky Cove Beachfront
+        <p class="text-emerald-100 text-xs sm:text-lg mt-2 font-medium drop-shadow-sm">
+          <span class="sm:hidden">Malagundi Point, Lobo, Batangas</span>
+          <span class="hidden sm:inline">Sitio Malagundi, Brgy. Balibago, Lobo, Batangas • Pool + Rocky Cove Beachfront</span>
         </p>
 
         <!-- White Pill Hotline Badge -->
-        <div class="mt-5 flex flex-wrap items-center gap-3">
+        <div class="mt-4 sm:mt-5 flex justify-center sm:justify-start">
           <a href="tel:09477537753"
-            class="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-emerald-50 font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-md transition">
-            <svg class="w-4 h-4 text-emerald-800 fill-current" viewBox="0 0 24 24">
+            class="inline-flex items-center gap-1.5 bg-white text-slate-900 hover:bg-emerald-50 font-bold text-xs sm:text-sm px-4 py-1.5 sm:py-2 rounded-full shadow-md transition">
+            <svg class="hidden sm:inline w-4 h-4 text-emerald-800 fill-current" viewBox="0 0 24 24">
               <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
             </svg>
-            <span>Direct Hotline: 0947-753-7753</span>
+            <span class="sm:hidden">Hotline: 0947-753-7753</span>
+            <span class="hidden sm:inline">Direct Hotline: 0947-753-7753</span>
           </a>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- 4 Overlapping Photo Gallery Cards Straddling the Hero Edge -->
-  <section class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 -mt-20 sm:-mt-24">
-    <div class="flex sm:grid sm:grid-cols-4 gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2">
-      <figure class="min-w-[230px] sm:min-w-0 snap-start relative rounded-xl overflow-hidden shadow-lg border-2 border-white/80 aspect-[16/10] bg-slate-800 group">
+  <!-- Overlapping Photo Gallery Strip (2-up Carousel on Phone, 4-Col Grid on Desktop) -->
+  <section class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 -mt-14 sm:-mt-24">
+    <div class="flex sm:grid sm:grid-cols-4 gap-3 sm:gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 no-scrollbar">
+      <figure class="min-w-[45%] sm:min-w-0 snap-start relative rounded-xl overflow-hidden shadow-lg border-2 border-white/85 aspect-[16/11] sm:aspect-[16/10] bg-slate-800 group">
         <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=700&q=80"
-          alt="Outdoor swimming pool" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-3 py-2 text-white text-xs sm:text-sm font-medium">
-          Outdoor swimming pool
+          alt="Swimming Pool" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-2.5 py-2 text-white text-xs sm:text-sm font-medium text-center sm:text-left">
+          Swimming Pool
         </figcaption>
       </figure>
 
-      <figure class="min-w-[230px] sm:min-w-0 snap-start relative rounded-xl overflow-hidden shadow-lg border-2 border-white/80 aspect-[16/10] bg-slate-800 group">
+      <figure class="min-w-[45%] sm:min-w-0 snap-start relative rounded-xl overflow-hidden shadow-lg border-2 border-white/85 aspect-[16/11] sm:aspect-[16/10] bg-slate-800 group">
         <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80"
-          alt="Malagundi Point" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-3 py-2 text-white text-xs sm:text-sm font-medium">
-          Malagundi Point
+          alt="Rocky Cove Beach" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-2.5 py-2 text-white text-xs sm:text-sm font-medium text-center sm:text-left">
+          Rocky Cove Beach
         </figcaption>
       </figure>
 
-      <figure class="min-w-[230px] sm:min-w-0 snap-start relative rounded-xl overflow-hidden shadow-lg border-2 border-white/80 aspect-[16/10] bg-slate-800 group">
+      <figure class="min-w-[45%] sm:min-w-0 snap-start relative rounded-xl overflow-hidden shadow-lg border-2 border-white/85 aspect-[16/11] sm:aspect-[16/10] bg-slate-800 group">
         <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80"
           alt="Air-conditioned and fan cottages" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-3 py-2 text-white text-xs sm:text-sm font-medium">
-          Air-conditioned and fan cottages
+        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-2.5 py-2 text-white text-xs sm:text-sm font-medium text-center sm:text-left">
+          AC & Fan Cottages
         </figcaption>
       </figure>
 
-      <figure class="min-w-[230px] sm:min-w-0 snap-start relative rounded-xl overflow-hidden shadow-lg border-2 border-white/80 aspect-[16/10] bg-slate-800 group">
+      <figure class="min-w-[45%] sm:min-w-0 snap-start relative rounded-xl overflow-hidden shadow-lg border-2 border-white/85 aspect-[16/11] sm:aspect-[16/10] bg-slate-800 group">
         <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80"
           alt="Beachfront cabana" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-3 py-2 text-white text-xs sm:text-sm font-medium">
-          Beachfront cabana
+        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-2.5 py-2 text-white text-xs sm:text-sm font-medium text-center sm:text-left">
+          Beachfront Cabana
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 3-Column Main Layout: Booking Form (Left) | Info Cards (Middle) | Messenger Card (Right) -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <!-- Main Content: Single-Column Card on Phone, 3-Column Layout on Desktop -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
 
     <!-- Column 1 (5 cols): Booking Card -->
-    <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
-      <h2 class="text-xl font-bold text-slate-900 mb-4">Reserve Your Stay or Swim Slot</h2>
+    <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 sm:p-6">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900 text-center sm:text-left mb-3 sm:mb-4">
+        <span class="sm:hidden">Reserve Your Stay</span>
+        <span class="hidden sm:inline">Reserve Your Stay or Swim Slot</span>
+      </h2>
 
-      <form id="bookingForm" class="space-y-4">
+      <form id="bookingForm" class="space-y-3 sm:space-y-4">
         <!-- Package Select -->
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Package</label>
           <select id="bookingType" name="bookingType" required
-            class="w-full rounded-lg border-slate-300 border px-3 py-2.5 text-sm font-medium text-slate-800 bg-white focus:ring-2 focus:ring-emerald-700 focus:outline-none">
-            <option value="overnight_ac">Overnight Air-Con Room — ₱3,500 / night</option>
-            <option value="overnight_fan">Overnight Fan Cottage — ₱2,000 / night</option>
-            <option value="day_swim">Day Swim (9:00 AM – 5:00 PM) — ₱200 Adult / ₱150 Kid</option>
-            <option value="night_swim">Night Swim (6:00 PM – 12:00 AM) — ₱200 Adult / ₱150 Kid</option>
+            class="w-full rounded-lg border-slate-300 border px-3 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-slate-800 bg-white focus:ring-2 focus:ring-emerald-700 focus:outline-none">
+            <option value="overnight_ac">Overnight Air-Con Room — ₱3,500</option>
+            <option value="overnight_fan">Overnight Fan Cottage — ₱2,000</option>
+            <option value="day_swim">Day Swim (9 AM – 5 PM) — ₱200 Adult / ₱150 Kid</option>
+            <option value="night_swim">Night Swim (6 PM – 12 AM) — ₱200 Adult / ₱150 Kid</option>
           </select>
         </div>
 
-        <!-- Inline Row: Check-in | Nights | Adults / Kids -->
-        <div class="grid grid-cols-12 gap-2.5">
-          <div class="col-span-5">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Check-in</label>
+        <!-- Row 1: Check-in | Nights -->
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Check in</label>
             <input type="date" id="checkInDate" name="checkInDate" required
               class="w-full rounded-lg border-slate-300 border px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
           </div>
-
-          <div id="nightsWrapper" class="col-span-3">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Nights</label>
-            <select id="nights" name="nights"
-              class="w-full rounded-lg border-slate-300 border px-2 py-2 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-emerald-700 focus:outline-none">
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
-              <option value="5">5</option>
-              <option value="6">6</option>
-              <option value="7">7</option>
-            </select>
-          </div>
-
-          <div class="col-span-4">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Adults / Kids</label>
-            <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden bg-white">
-              <input type="number" id="adults" name="adults" min="1" max="85" value="2" title="Adults" required
-                class="w-1/2 text-center py-2 text-xs sm:text-sm border-r border-slate-200 focus:outline-none" />
-              <input type="number" id="kids" name="kids" min="0" max="50" value="0" title="Kids above 3ft"
-                class="w-1/2 text-center py-2 text-xs sm:text-sm focus:outline-none" />
-            </div>
-          </div>
-        </div>
-        <p class="text-[11px] text-slate-400 -mt-2">Left box = Adults • Right box = Kids (3 ft & below free)</p>
-
-        <!-- Guest Name & Mobile Number -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Guest Full Name *</label>
-            <input type="text" id="fullName" name="fullName" placeholder="Juan Dela Cruz" required
-              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Mobile Number *</label>
-            <input type="tel" id="phone" name="phone" placeholder="0917-123-4567" required
-              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
+          <div id="nightsWrapper">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nights</label>
+            <input type="number" id="nights" name="nights" min="1" max="14" value="1"
+              class="w-full rounded-lg border-slate-300 border px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
           </div>
         </div>
 
-        <!-- GCash Reference & Notes -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Row 2: Adults | Kids -->
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">GCash reference</label>
-            <input type="text" id="gcashRef" name="gcashRef" placeholder="13-digit ref (optional)"
-              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Adults</label>
+            <input type="number" id="adults" name="adults" min="1" max="85" value="2" required
+              class="w-full rounded-lg border-slate-300 border px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Notes / Pets</label>
-            <input type="text" id="notes" name="notes" placeholder="e.g., 1 small dog"
-              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kids (3ft & below free)</label>
+            <input type="number" id="kids" name="kids" min="0" max="50" value="0"
+              class="w-full rounded-lg border-slate-300 border px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
           </div>
         </div>
 
-        <!-- Sage-Green Estimated Total Bar -->
-        <div class="bg-[#e3ede8] border border-[#c7dbd1] rounded-lg px-4 py-3 flex items-center justify-between">
+        <!-- Row 3: Full Name | Mobile Number -->
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
           <div>
-            <span class="text-sm font-bold text-slate-800">Estimated Total:</span>
-            <p id="rateBreakdown" class="text-[11px] text-emerald-900/80">1 night × ₱3,500 (No entrance fee)</p>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Full name *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Full name" required
+              class="w-full rounded-lg border-slate-300 border px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
           </div>
-          <span id="totalDisplay" class="text-xl font-extrabold text-slate-900">₱3,500</span>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mobile number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="Mobile number" required
+              class="w-full rounded-lg border-slate-300 border px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
+          </div>
         </div>
 
-        <!-- Dark Emerald Submit Button -->
+        <!-- Row 4: GCash Reference & Optional Notes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">GCash reference number</label>
+            <input type="text" id="gcashRef" name="gcashRef" placeholder="GCash reference number (optional)"
+              class="w-full rounded-lg border-slate-300 border px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Notes / Pets</label>
+            <input type="text" id="notes" name="notes" placeholder="e.g., 1 small dog (optional)"
+              class="w-full rounded-lg border-slate-300 border px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Estimated Total Bar -->
+        <div class="bg-[#e3ede8] border border-[#c7dbd1] rounded-lg px-3.5 py-2.5 flex items-center justify-between">
+          <div>
+            <span class="text-xs sm:text-sm font-bold text-slate-800">Estimated Total: <span id="totalDisplay" class="font-extrabold">₱3,500</span></span>
+            <p id="rateBreakdown" class="text-[11px] text-emerald-900/80">1 night(s) × ₱3,500 (No entrance fee)</p>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
         <button type="submit" id="submitBtn"
-          class="w-full bg-[#165b44] hover:bg-[#114735] text-white font-semibold py-3 px-4 rounded-lg shadow-sm transition text-sm">
+          class="w-full bg-[#165b44] hover:bg-[#114735] text-white font-semibold py-2.5 sm:py-3 px-4 rounded-lg shadow-sm transition text-xs sm:text-sm">
           Generate Booking Confirmation
         </button>
       </form>
@@ -202,10 +200,9 @@
 
     <!-- Column 2 (4 cols): Stacked Info Cards -->
     <div class="lg:col-span-4 space-y-5">
-      <!-- Card A: Free Guest Inclusions -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
-        <h3 class="font-bold text-slate-900 text-lg mb-3">Free Guest Inclusions</h3>
-        <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5 marker:text-emerald-700">
+        <h3 class="font-bold text-slate-900 text-base sm:text-lg mb-3">Free Guest Inclusions</h3>
+        <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc pl-5 marker:text-emerald-700">
           <li><strong>Zero Corkage Fee</strong> (Bring food & drinks)</li>
           <li><strong>Common Kitchen:</strong> Stove, griller, fridge & utensils</li>
           <li><strong>Beachfront Cabana & Pool</strong> access</li>
@@ -214,11 +211,10 @@
         </ul>
       </div>
 
-      <!-- Card B: Important Travel Advisories -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
-        <h3 class="font-bold text-slate-900 text-lg mb-1">Important Travel Advisories</h3>
+        <h3 class="font-bold text-slate-900 text-base sm:text-lg mb-1">Important Travel Advisories</h3>
         <p class="text-xs text-slate-500 mb-3">Please review these local road and shoreline tips before heading to Lobo:</p>
-        <ul class="text-sm text-slate-700 space-y-2.5 list-disc pl-5 marker:text-amber-600 leading-snug">
+        <ul class="text-xs sm:text-sm text-slate-700 space-y-2.5 list-disc pl-5 marker:text-amber-600 leading-snug">
           <li><strong>Recommended Route:</strong> Take the <em>San Juan–Laiya Road</em> (approx. 30 mins past Laiya) rather than Lobo town proper to avoid steep coastal inclines.</li>
           <li><strong>Vehicle Note:</strong> Final access road to Sitio Malagundi is narrow and partially unpaved; drive carefully in low-clearance sedans.</li>
           <li><strong>Shoreline Gear:</strong> Malagundi Point has scenic rock formations and pebbles—pack <strong>aqua shoes</strong> for swimming.</li>
@@ -227,33 +223,38 @@
     </div>
 
     <!-- Column 3 (3 cols): Messenger Inquiry Card -->
-    <aside class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200/90 p-6 text-center flex flex-col items-center">
-      <div class="w-16 h-16 rounded-full bg-[#0084ff] flex items-center justify-center shadow-md mb-4">
-        <svg class="w-9 h-9 text-white fill-current" viewBox="0 0 24 24">
+    <aside class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 text-center flex flex-col items-center">
+      <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#0084ff] flex items-center justify-center shadow-md mb-3.5">
+        <svg class="w-8 h-8 sm:w-9 sm:h-9 text-white fill-current" viewBox="0 0 24 24">
           <path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.145 10-9.259S17.523 2 12 2zm1.002 12.463l-2.548-2.719-4.972 2.719 5.469-5.806 2.61 2.719 4.91-2.719-5.469 5.806z"/>
         </svg>
       </div>
-      <h3 class="font-bold text-slate-900 text-base leading-snug">
+      <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">
         Have questions about rooms or road access?
       </h3>
-      <p class="text-xs text-slate-500 mt-2 mb-5 leading-relaxed">
+      <p class="text-xs text-slate-500 mt-2 mb-4 leading-relaxed">
         Chat with Montaña Mistica on Messenger for big group inquiries (up to 85 pax) or date checks.
       </p>
       <a href="https://m.me/61557645450682" target="_blank" rel="noopener noreferrer"
-        class="w-full bg-[#0084ff] hover:bg-blue-600 text-white font-semibold text-sm py-2.5 px-4 rounded-lg shadow-sm transition">
+        class="w-full bg-[#0084ff] hover:bg-blue-600 text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-lg shadow-sm transition">
         Message Us on Facebook
       </a>
     </aside>
 
   </main>
 
-  <!-- Floating Bottom-Right Messenger Circle Button -->
+  <!-- Floating Messenger Tooltip + Circular Button (Matches Mobile Mockup) -->
   <a href="https://m.me/61557645450682" target="_blank" rel="noopener noreferrer"
-    aria-label="Chat on Messenger"
-    class="fixed bottom-5 right-5 z-50 w-13 h-13 p-3.5 rounded-full bg-[#0084ff] hover:bg-blue-600 text-white shadow-xl flex items-center justify-center transition transform hover:scale-105">
-    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-      <path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.145 10-9.259S17.523 2 12 2zm1.002 12.463l-2.548-2.719-4.972 2.719 5.469-5.806 2.61 2.719 4.91-2.719-5.469 5.806z"/>
-    </svg>
+    aria-label="Ask on Messenger"
+    class="fixed bottom-4 right-4 z-50 flex items-center gap-2 group">
+    <span class="bg-white text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-full shadow-md border border-slate-200 group-hover:bg-slate-50 transition">
+      Ask on Messenger
+    </span>
+    <span class="w-11 h-11 rounded-full bg-[#0084ff] group-hover:bg-blue-600 text-white shadow-lg flex items-center justify-center transition transform group-hover:scale-105">
+      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+        <path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.145 10-9.259S17.523 2 12 2zm1.002 12.463l-2.548-2.719-4.972 2.719 5.469-5.806 2.61 2.719 4.91-2.719-5.469 5.806z"/>
+      </svg>
+    </span>
   </a>
 
   <script>
