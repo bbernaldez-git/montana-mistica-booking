@@ -3,298 +3,422 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Caretaker Admin | Montaña Mistica Resort</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Montaña Mistica | Caretaker Admin Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans antialiased">
+<body class="bg-slate-100 text-slate-800 min-h-screen">
 
-  <div id="loginView" class="min-h-screen flex items-center justify-center px-4">
-    <div class="max-w-sm w-full bg-white rounded-xl shadow-md border border-slate-200 p-6">
-      <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Caretaker Portal</span>
-      <h1 class="text-xl font-bold text-slate-900 mt-1">Montaña Mistica Admin</h1>
-      <p class="text-xs text-slate-500 mt-1 mb-5">Enter your caretaker PIN/password to view Neon reservations and verify GCash payments.</p>
-      
-      <form id="loginForm" class="space-y-4">
+  <!-- Login Screen -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center px-4">
+    <div class="bg-white rounded-2xl shadow-md border border-slate-200 max-w-md w-full p-6 space-y-4">
+      <div>
+        <p class="text-xs uppercase tracking-wider font-bold text-emerald-700">Montaña Mistica Private Resort</p>
+        <h1 class="text-2xl font-extrabold text-slate-900 mt-1">Caretaker Admin Login</h1>
+        <p class="text-xs text-slate-500 mt-1">Lobo, Batangas • Manage reservations &amp; payment verification.</p>
+      </div>
+      <form id="loginForm" class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Admin Password</label>
-          <input type="password" id="passwordInput" required placeholder="••••••••"
-            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Admin Password</label>
+          <input type="password" id="adminPassword" required placeholder="Enter caretaker password"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
         </div>
-        <p id="loginError" class="hidden text-xs text-red-600 font-medium"></p>
         <button type="submit"
-          class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-2.5 rounded-lg text-sm transition">
+          class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition">
           Unlock Dashboard
         </button>
       </form>
+      <p id="loginError" class="hidden text-xs text-red-600 font-medium"></p>
     </div>
   </div>
 
-  <div id="dashboardView" class="hidden min-h-screen">
-    <header class="bg-emerald-900 text-white shadow">
-      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 class="text-lg font-bold">Montaña Mistica — Caretaker Booking Desk</h1>
-          <p class="text-xs text-emerald-200">Live Neon Postgres Reservations & GCash Verification</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="refreshBtn" class="bg-emerald-700 hover:bg-emerald-600 text-xs font-semibold px-3 py-2 rounded-lg">
-            Refresh List
-          </button>
-          <button id="logoutBtn" class="bg-slate-800 hover:bg-slate-700 text-xs font-semibold px-3 py-2 rounded-lg">
-            Lock
-          </button>
-        </div>
+  <!-- Dashboard Screen -->
+  <div id="dashboardScreen" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-wider font-bold text-emerald-700">Montaña Mistica • Caretaker Portal</p>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Reservations &amp; Bookings</h1>
+        <p id="lastSyncedLabel" class="text-xs text-slate-500 mt-0.5">Waiting for first sync...</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-slate-100 border border-slate-200 px-3 py-2 rounded-lg cursor-pointer">
+          <input type="checkbox" id="autoRefreshToggle" checked class="rounded text-emerald-700 focus:ring-emerald-600" />
+          <span>Auto-refresh (30s)</span>
+        </label>
+
+        <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-slate-100 border border-slate-200 px-3 py-2 rounded-lg cursor-pointer">
+          <input type="checkbox" id="soundAlertToggle" checked class="rounded text-emerald-700 focus:ring-emerald-600" />
+          <span>Chime on new</span>
+        </label>
+
+        <button id="refreshBtn" type="button"
+          class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+          Refresh Now
+        </button>
+
+        <button id="logoutBtn" type="button"
+          class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+          Lock
+        </button>
       </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <p class="text-xs text-slate-500 font-medium">Needs GCash Check</p>
-          <p id="kpiPending" class="text-2xl font-bold text-amber-600 mt-1">0</p>
-        </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <p class="text-xs text-slate-500 font-medium">Pay on Arrival</p>
-          <p id="kpiArrival" class="text-2xl font-bold text-blue-600 mt-1">0</p>
-        </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <p class="text-xs text-slate-500 font-medium">Confirmed Stays</p>
-          <p id="kpiConfirmed" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
-        </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <p class="text-xs text-slate-500 font-medium">Confirmed Revenue</p>
-          <p id="kpiRevenue" class="text-2xl font-bold text-slate-900 mt-1">₱0</p>
-        </div>
+    <!-- Summary Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs text-slate-500 font-medium">Total Bookings</p>
+        <p id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs text-amber-700 font-medium">Pending</p>
+        <p id="statPending" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs text-emerald-700 font-medium">Confirmed</p>
+        <p id="statConfirmed" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs text-slate-500 font-medium">Est. Gross (₱)</p>
+        <p id="statRevenue" class="text-2xl font-extrabold text-slate-900 mt-1">₱0</p>
+      </div>
+    </section>
+
+    <!-- Filter & Search Bar -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <button data-filter="all" class="filter-btn bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">All</button>
+        <button data-filter="pending" class="filter-btn bg-amber-100 text-amber-900 text-xs font-semibold px-3 py-1.5 rounded-lg">Pending</button>
+        <button data-filter="confirmed" class="filter-btn bg-emerald-100 text-emerald-900 text-xs font-semibold px-3 py-1.5 rounded-lg">Confirmed</button>
+        <button data-filter="cancelled" class="filter-btn bg-rose-100 text-rose-900 text-xs font-semibold px-3 py-1.5 rounded-lg">Cancelled</button>
       </div>
 
-      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center gap-3">
-        <input type="text" id="searchInput" placeholder="Search name, ref ID, phone, or GCash ref..."
-          class="flex-1 min-w-[200px] rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
-        
-        <select id="statusFilter" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
-          <option value="ALL">All Statuses</option>
-          <option value="PENDING_PAYMENT_VERIFICATION">Pending GCash Verification</option>
-          <option value="RESERVED_PAY_ON_ARRIVAL">Reserved (Pay on Arrival)</option>
-          <option value="CONFIRMED">Confirmed</option>
-          <option value="CHECKED_IN">Checked In</option>
-          <option value="CANCELLED">Cancelled</option>
-        </select>
+      <input type="search" id="searchInput" placeholder="Search name, ref ID, phone, or GCash ref..."
+        class="w-full sm:w-72 rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+    </section>
 
-        <input type="date" id="dateFilter" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-        <button id="clearFiltersBtn" class="text-xs text-slate-500 hover:text-slate-800 underline px-2">Clear</button>
+    <!-- Bookings Table -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+              <th class="py-3 px-4">Ref ID</th>
+              <th class="py-3 px-4">Guest</th>
+              <th class="py-3 px-4">Package</th>
+              <th class="py-3 px-4">Check-in</th>
+              <th class="py-3 px-4">Pax</th>
+              <th class="py-3 px-4">Total</th>
+              <th class="py-3 px-4">GCash / Notes</th>
+              <th class="py-3 px-4">Status</th>
+              <th class="py-3 px-4">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+            <tr>
+              <td colspan="9" class="py-8 text-center text-slate-400">Loading reservations...</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-
-      <div id="bookingsContainer" class="space-y-4"></div>
-    </main>
+    </section>
   </div>
 
   <script>
+    const REFRESH_INTERVAL_MS = 30000;
+    const STORAGE_KEY = 'mm_admin_pw';
+
+    let adminPassword = sessionStorage.getItem(STORAGE_KEY) || '';
     let allBookings = [];
-    const STORAGE_KEY = 'mm_admin_pass';
+    let currentFilter = 'all';
+    let refreshTimer = null;
+    let isMutating = false;
+    let knownBookingIds = new Set();
+    let hasLoadedOnce = false;
 
-    const loginView = document.getElementById('loginView');
-    const dashboardView = document.getElementById('dashboardView');
+    const loginScreen = document.getElementById('loginScreen');
+    const dashboardScreen = document.getElementById('dashboardScreen');
+    const loginForm = document.getElementById('loginForm');
     const loginError = document.getElementById('loginError');
+    const lastSyncedLabel = document.getElementById('lastSyncedLabel');
+    const autoRefreshToggle = document.getElementById('autoRefreshToggle');
+    const soundAlertToggle = document.getElementById('soundAlertToggle');
+    const searchInput = document.getElementById('searchInput');
+    const bookingsTableBody = document.getElementById('bookingsTableBody');
 
-    function getPass() {
-      return sessionStorage.getItem(STORAGE_KEY) || '';
-    }
-
-    async function fetchBookings() {
-      const pass = getPass();
-      if (!pass) return showLogin();
-
+    function playNewBookingChime() {
+      if (!soundAlertToggle.checked) return;
       try {
-        const res = await fetch('/api/admin-bookings', {
-          headers: { 'x-admin-password': pass }
-        });
-        const data = await res.json();
-
-        if (res.status === 401) {
-          sessionStorage.removeItem(STORAGE_KEY);
-          showLogin('Incorrect password. Please try again.');
-          return;
-        }
-        if (!res.ok) throw new Error(data.error || 'Failed to load bookings');
-
-        allBookings = data.bookings || [];
-        loginView.classList.add('hidden');
-        dashboardView.classList.remove('hidden');
-        renderDashboard();
-      } catch (err) {
-        alert(err.message);
-      }
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(784, ctx.currentTime);
+        osc.frequency.setValueAtTime(1046.5, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (_) {}
     }
 
-    function showLogin(errMsg = '') {
-      dashboardView.classList.add('hidden');
-      loginView.classList.remove('hidden');
-      if (errMsg) {
-        loginError.textContent = errMsg;
+    function formatTimeNow() {
+      return new Date().toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderStats(bookings) {
+      document.getElementById('statTotal').textContent = bookings.length;
+      document.getElementById('statPending').textContent = bookings.filter(b => b.status === 'pending').length;
+      document.getElementById('statConfirmed').textContent = bookings.filter(b => b.status === 'confirmed').length;
+      const gross = bookings
+        .filter(b => b.status !== 'cancelled')
+        .reduce((sum, b) => sum + Number(b.total_amount_php || 0), 0);
+      document.getElementById('statRevenue').textContent = `₱${gross.toLocaleString()}`;
+    }
+
+    function renderTable() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = allBookings.filter(b => {
+        const matchesFilter = currentFilter === 'all' || b.status === currentFilter;
+        const haystack = [
+          b.reference_id,
+          b.full_name,
+          b.phone,
+          b.package_label,
+          b.gcash_ref,
+          b.notes
+        ].join(' ').toLowerCase();
+        return matchesFilter && (!q || haystack.includes(q));
+      });
+
+      if (!filtered.length) {
+        bookingsTableBody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-8 text-center text-slate-400">No matching bookings found.</td>
+          </tr>`;
+        return;
+      }
+
+      bookingsTableBody.innerHTML = filtered.map(b => {
+        const badgeClass =
+          b.status === 'confirmed'
+            ? 'bg-emerald-100 text-emerald-800'
+            : b.status === 'cancelled'
+            ? 'bg-rose-100 text-rose-800'
+            : 'bg-amber-100 text-amber-800';
+
+        const isNew = hasLoadedOnce && !knownBookingIds.has(String(b.id ?? b.reference_id));
+
+        return `
+          <tr class="${isNew ? 'bg-emerald-50/80' : 'hover:bg-slate-50'} transition">
+            <td class="py-3 px-4 font-mono font-bold text-slate-900 whitespace-nowrap">
+              ${escapeHtml(b.reference_id)}
+              ${isNew ? '<span class="ml-1.5 inline-block text-[10px] font-sans font-bold uppercase bg-emerald-600 text-white px-1.5 py-0.5 rounded">New</span>' : ''}
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-semibold text-slate-900">${escapeHtml(b.full_name)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(b.phone)}</div>
+            </td>
+            <td class="py-3 px-4 text-slate-700">${escapeHtml(b.package_label || b.booking_type)}</td>
+            <td class="py-3 px-4 whitespace-nowrap text-slate-700">
+              ${escapeHtml(String(b.check_in_date || '').slice(0, 10))}
+              <span class="text-xs text-slate-400">(${Number(b.nights || 1)}n)</span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap text-slate-700">
+              ${Number(b.adults || 0)}A / ${Number(b.kids || 0)}K
+            </td>
+            <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">
+              ₱${Number(b.total_amount_php || 0).toLocaleString()}
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-600 max-w-xs">
+              <div><strong>Ref:</strong> ${escapeHtml(b.gcash_ref || '—')}</div>
+              <div class="text-slate-500 truncate" title="${escapeHtml(b.notes || '')}">${escapeHtml(b.notes || '—')}</div>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full ${badgeClass}">
+                ${escapeHtml(b.status || 'pending')}
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap space-x-1.5">
+              <button type="button" onclick="updateStatus('${escapeHtml(b.reference_id)}', 'confirmed')"
+                class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-2.5 py-1 rounded">
+                Confirm
+              </button>
+              <button type="button" onclick="updateStatus('${escapeHtml(b.reference_id)}', 'cancelled')"
+                class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-2.5 py-1 rounded">
+                Cancel
+              </button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    async function loadBookings({ silent = false } = {}) {
+      if (!adminPassword) return;
+      if (isMutating) return;
+      if (silent && document.visibilityState !== 'visible') return;
+
+      const res = await fetch('/api/admin-bookings', {
+        headers: { 'x-admin-password': adminPassword }
+      });
+
+      if (res.status === 401) {
+        sessionStorage.removeItem(STORAGE_KEY);
+        adminPassword = '';
+        stopAutoRefresh();
+        dashboardScreen.classList.add('hidden');
+        loginScreen.classList.remove('hidden');
+        loginError.textContent = 'Session expired or invalid password.';
         loginError.classList.remove('hidden');
-      } else {
-        loginError.classList.add('hidden');
+        return;
       }
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to load bookings.');
+
+      const list = Array.isArray(data.bookings) ? data.bookings : [];
+      const currentIds = new Set(list.map(b => String(b.id ?? b.reference_id)));
+
+      if (hasLoadedOnce) {
+        const hasBrandNew = list.some(b => !knownBookingIds.has(String(b.id ?? b.reference_id)));
+        if (hasBrandNew) playNewBookingChime();
+      }
+
+      allBookings = list;
+      renderStats(allBookings);
+      renderTable();
+
+      knownBookingIds = currentIds;
+      hasLoadedOnce = true;
+      lastSyncedLabel.textContent = `Last synced: ${formatTimeNow()} • Auto-refresh ${autoRefreshToggle.checked ? 'ON (30s)' : 'PAUSED'}`;
     }
 
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const val = document.getElementById('passwordInput').value.trim();
-      sessionStorage.setItem(STORAGE_KEY, val);
-      await fetchBookings();
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      sessionStorage.removeItem(STORAGE_KEY);
-      document.getElementById('passwordInput').value = '';
-      showLogin();
-    });
-
-    document.getElementById('refreshBtn').addEventListener('click', fetchBookings);
-
-    async function updateBookingStatus(id, newStatus, updatedGcashRef = undefined) {
+    async function updateStatus(referenceId, status) {
+      isMutating = true;
       try {
         const res = await fetch('/api/admin-bookings', {
           method: 'PATCH',
           headers: {
             'Content-Type': 'application/json',
-            'x-admin-password': getPass()
+            'x-admin-password': adminPassword
           },
-          body: JSON.stringify({ id, status: newStatus, gcashRef: updatedGcashRef })
+          body: JSON.stringify({ referenceId, status })
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Update failed');
-        await fetchBookings();
+        if (!res.ok) throw new Error(data.error || 'Failed to update status.');
       } catch (err) {
         alert(err.message);
+      } finally {
+        isMutating = false;
+        await loadBookings({ silent: false });
       }
     }
 
-    function statusBadge(status) {
-      const styles = {
-        PENDING_PAYMENT_VERIFICATION: 'bg-amber-100 text-amber-800 border-amber-300',
-        RESERVED_PAY_ON_ARRIVAL: 'bg-blue-100 text-blue-800 border-blue-300',
-        CONFIRMED: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-        CHECKED_IN: 'bg-purple-100 text-purple-800 border-purple-300',
-        CANCELLED: 'bg-slate-200 text-slate-600 border-slate-300'
-      };
-      return `<span class="text-xs font-bold px-2.5 py-1 rounded-full border ${styles[status] || ''}">${status.replaceAll('_', ' ')}</span>`;
+    function startAutoRefresh() {
+      stopAutoRefresh();
+      if (!autoRefreshToggle.checked || !adminPassword) return;
+      refreshTimer = setInterval(() => {
+        loadBookings({ silent: true }).catch(err => {
+          lastSyncedLabel.textContent = `Sync error (${formatTimeNow()}): ${err.message}`;
+        });
+      }, REFRESH_INTERVAL_MS);
     }
 
-    function copyGuestSms(index) {
-      const b = allBookings[index];
-      const msg = `Hi ${b.full_name}! Your booking (${b.reference_id}) at Montaña Mistica Private Resort on ${b.check_in_date} (${b.package_label}) is CONFIRMED. Reminder: Take the San Juan-Laiya road and pack aqua shoes for the rocky shoreline. See you!`;
-      navigator.clipboard.writeText(msg);
-      alert(`Copied confirmation SMS for ${b.full_name} (${b.phone})!`);
-    }
-
-    function renderDashboard() {
-      let pending = 0, arrival = 0, confirmed = 0, revenue = 0;
-      allBookings.forEach(b => {
-        if (b.status === 'PENDING_PAYMENT_VERIFICATION') pending++;
-        if (b.status === 'RESERVED_PAY_ON_ARRIVAL') arrival++;
-        if (b.status === 'CONFIRMED' || b.status === 'CHECKED_IN') {
-          confirmed++;
-          revenue += Number(b.total_amount_php || 0);
-        }
-      });
-      document.getElementById('kpiPending').textContent = pending;
-      document.getElementById('kpiArrival').textContent = arrival;
-      document.getElementById('kpiConfirmed').textContent = confirmed;
-      document.getElementById('kpiRevenue').textContent = `₱${revenue.toLocaleString()}`;
-
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      const statusF = document.getElementById('statusFilter').value;
-      const dateF = document.getElementById('dateFilter').value;
-
-      const filtered = allBookings.filter(b => {
-        if (statusF !== 'ALL' && b.status !== statusF) return false;
-        if (dateF && b.check_in_date !== dateF) return false;
-        if (q) {
-          const hay = `${b.reference_id} ${b.full_name} ${b.phone} ${b.gcash_ref || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      const container = document.getElementById('bookingsContainer');
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-500">No bookings match your current filters.</div>`;
-        return;
+    function stopAutoRefresh() {
+      if (refreshTimer) {
+        clearInterval(refreshTimer);
+        refreshTimer = null;
       }
-
-      container.innerHTML = filtered.map((b) => {
-        const origIndex = allBookings.findIndex(item => item.id === b.id);
-        return `
-          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono font-bold text-slate-900 text-sm">${b.reference_id}</span>
-                ${statusBadge(b.status)}
-                <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Check-in: ${b.check_in_date}</span>
-              </div>
-              <p class="font-bold text-slate-900 text-base">${b.full_name} <span class="text-sm font-normal text-slate-500">(${b.phone})</span></p>
-              <p class="text-xs text-slate-600">${b.package_label} • <strong>${b.adults} Adult(s), ${b.kids} Kid(s)</strong></p>
-              <p class="text-xs text-slate-700">
-                Total: <strong>₱${Number(b.total_amount_php).toLocaleString()}</strong> •
-                GCash Ref: <strong class="font-mono">${b.gcash_ref || 'NONE (Pay on Arrival)'}</strong>
-              </p>
-              ${b.notes ? `<p class="text-xs text-slate-500 italic">Note: "${b.notes}"</p>` : ''}
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
-              ${b.status !== 'CONFIRMED' && b.status !== 'CHECKED_IN' ? `
-                <button onclick="updateBookingStatus(${b.id}, 'CONFIRMED')"
-                  class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3 py-2 rounded-lg">
-                  ✓ Verify & Confirm
-                </button>` : ''}
-              ${b.status === 'CONFIRMED' ? `
-                <button onclick="updateBookingStatus(${b.id}, 'CHECKED_IN')"
-                  class="bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold px-3 py-2 rounded-lg">
-                  Mark Checked-In
-                </button>` : ''}
-              <button onclick="copyGuestSms(${origIndex})"
-                class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold px-3 py-2 rounded-lg">
-                Copy Confirmation SMS
-              </button>
-              ${b.status !== 'CANCELLED' ? `
-                <button onclick="if(confirm('Cancel booking ${b.reference_id}?')) updateBookingStatus(${b.id}, 'CANCELLED')"
-                  class="text-red-600 hover:bg-red-50 text-xs font-semibold px-2.5 py-2 rounded-lg">
-                  Cancel
-                </button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
     }
 
-    ['searchInput', 'statusFilter', 'dateFilter'].forEach(id => {
-      document.getElementById(id).addEventListener('input', renderDashboard);
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.classList.add('hidden');
+      const pw = document.getElementById('adminPassword').value;
+      adminPassword = pw;
+      sessionStorage.setItem(STORAGE_KEY, pw);
+
+      try {
+        await loadBookings({ silent: false });
+        loginScreen.classList.add('hidden');
+        dashboardScreen.classList.remove('hidden');
+        startAutoRefresh();
+      } catch (err) {
+        loginError.textContent = err.message;
+        loginError.classList.remove('hidden');
+      }
     });
 
-    document.getElementById('clearFiltersBtn').addEventListener('click', () => {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('statusFilter').value = 'ALL';
-      document.getElementById('dateFilter').value = '';
-      renderDashboard();
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      loadBookings({ silent: false }).catch(err => alert(err.message));
     });
 
-    if (getPass()) fetchBookings();
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(STORAGE_KEY);
+      adminPassword = '';
+      hasLoadedOnce = false;
+      knownBookingIds.clear();
+      stopAutoRefresh();
+      dashboardScreen.classList.add('hidden');
+      loginScreen.classList.remove('hidden');
+      document.getElementById('adminPassword').value = '';
+    });
+
+    autoRefreshToggle.addEventListener('change', () => {
+      lastSyncedLabel.textContent = `Last synced: ${formatTimeNow()} • Auto-refresh ${autoRefreshToggle.checked ? 'ON (30s)' : 'PAUSED'}`;
+      if (autoRefreshToggle.checked) {
+        loadBookings({ silent: false }).catch(() => {});
+        startAutoRefresh();
+      } else {
+        stopAutoRefresh();
+      }
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.toggle('ring-2', b === btn);
+          b.classList.toggle('ring-slate-900', b === btn);
+        });
+        renderTable();
+      });
+    });
+
+    searchInput.addEventListener('input', renderTable);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && adminPassword && autoRefreshToggle.checked) {
+        loadBookings({ silent: true }).catch(() => {});
+        startAutoRefresh();
+      } else {
+        stopAutoRefresh();
+      }
+    });
+
+    if (adminPassword) {
+      loadBookings({ silent: false })
+        .then(() => {
+          loginScreen.classList.add('hidden');
+          dashboardScreen.classList.remove('hidden');
+          startAutoRefresh();
+        })
+        .catch(() => {});
+    }
   </script>
 </body>
 </html>
